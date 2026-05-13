@@ -42,8 +42,8 @@ async function bootstrap() {
         type: 'oauth2',
         flows: {
           authorizationCode: {
-            authorizationUrl: `http://localhost:3010/api/v1/auth/google`,
-            tokenUrl: `http://localhost:3010/api/v1/auth/google/callback`,
+            authorizationUrl: 'https://accounts.google.com/o/oauth2/v2/auth',
+            tokenUrl: `http://localhost:3010/api/v1/auth/token`,
             scopes: {
               'email': 'Access email',
               'profile': 'Access profile',
@@ -66,6 +66,11 @@ async function bootstrap() {
   SwaggerModule.setup('api/docs', app, document, {
     swaggerOptions: {
       oauth2RedirectUrl: `http://localhost:${3010}/api/docs/oauth2-redirect.html`,
+      initOAuth: {
+        clientId: process.env.GOOGLE_CLIENT_ID,
+        scopes: ['email', 'profile'],
+        usePkceWithAuthorizationCodeGrant: true,
+      },
     },
   });
 
